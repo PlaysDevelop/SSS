@@ -13,10 +13,9 @@
 <!-- ═══════ LANDING ═══════ -->
 <div id="landing" class="page active">
   <canvas id="particleCanvas"></canvas>
-
   <nav class="land-nav">
     <div class="land-logo">
-      <img src="logo.png" alt="SSS" class="logo-mark logo-img">
+      <img src="logo.png" class="logo-mark logo-img" alt="SSS">
       <span>ZYGX Studios</span>
     </div>
     <div class="land-nav-links">
@@ -24,7 +23,6 @@
       <button class="btn-accent" onclick="showAuth('register')">Começar grátis</button>
     </div>
   </nav>
-
   <section class="hero">
     <div class="hero-badge"><span class="badge-dot"></span>IA generativa de nova geração</div>
     <h1 class="hero-title">Crie. Imagine.<br><span class="hero-gradient">Gere tudo.</span></h1>
@@ -36,21 +34,19 @@
       </button>
       <button class="btn-hero-ghost" onclick="showAuth('login')">Já tenho conta</button>
     </div>
-
     <div class="hero-cards">
       <div class="hcard hcard-1"><div class="hcard-icon">🎨</div><div class="hcard-info"><strong>Imagem gerada</strong><span>SDXL · 5 etapas</span></div><div class="hcard-check">✓</div></div>
-      <div class="hcard hcard-2"><div class="hcard-icon">🎬</div><div class="hcard-info"><strong>Vídeo criado</strong><span>CogVideoX + YouTube</span></div><div class="hcard-check">✓</div></div>
+      <div class="hcard hcard-2"><div class="hcard-icon">🎬</div><div class="hcard-info"><strong>Vídeo criado</strong><span>CogVideoX + TikTok</span></div><div class="hcard-check">✓</div></div>
       <div class="hcard hcard-3"><div class="hcard-icon">🔊</div><div class="hcard-info"><strong>Áudio sintetizado</strong><span>TTS Neural · WAV</span></div><div class="hcard-check">✓</div></div>
-      <div class="hcard hcard-4"><div class="hcard-icon">🔍</div><div class="hcard-info"><strong>Pesquisa Google</strong><span>Texto + Imagens</span></div><div class="hcard-check">✓</div></div>
+      <div class="hcard hcard-4"><div class="hcard-icon">🔍</div><div class="hcard-info"><strong>Pesquisa DuckDuckGo</strong><span>Texto + Imagens</span></div><div class="hcard-check">✓</div></div>
     </div>
   </section>
-
   <section class="features">
     <div class="feat-grid">
       <div class="feat-card"><div class="feat-icon">◆</div><h3>Chat inteligente</h3><p>Respostas completas, detalhadas e com personalidade. A SSS não é fria — ela é sua parceira criativa! 🚀</p></div>
-      <div class="feat-card feat-highlight"><div class="feat-icon">🎨</div><h3>Imagem em 5 etapas</h3><p>Prompt otimizado → geração → análise de coerência → correção → entrega. SDXL de alta qualidade.</p></div>
-      <div class="feat-card"><div class="feat-icon">🔍</div><h3>Pesquisa Google</h3><p>Busca texto e imagens reais do Google. Baixa, edita ("tire o chapéu", "mude a cor") e entrega.</p></div>
-      <div class="feat-card"><div class="feat-icon">🎬</div><h3>Vídeo inteligente</h3><p>Busca no YouTube primeiro. Se não achar, gera com IA. Adiciona música, fala e efeitos sonoros.</p></div>
+      <div class="feat-card feat-highlight"><div class="feat-icon">🎨</div><h3>Imagem em 5 etapas</h3><p>Prompt otimizado → geração → análise → correção → entrega. SDXL de alta qualidade.</p></div>
+      <div class="feat-card"><div class="feat-icon">◐</div><h3>Animação Anime</h3><p>6 etapas: esboço → pintura → consistência → revisão → detalhes → finalização cinematográfica.</p></div>
+      <div class="feat-card"><div class="feat-icon">🎬</div><h3>Vídeo inteligente</h3><p>Vídeos prontos do TikTok/YouTube ou cria do zero com IA em até 1 minuto de conteúdo.</p></div>
     </div>
   </section>
 </div>
@@ -60,7 +56,7 @@
   <div class="auth-modal">
     <button class="auth-close" onclick="closeAuth()">✕</button>
     <div id="authLogin" class="auth-form active">
-      <div class="auth-logo"><img src="logo.png" alt="SSS" class="logo-mark sm logo-img"><span>ZYGX Studios</span></div>
+      <div class="auth-logo"><img src="logo.png" class="logo-mark logo-img sm" alt="SSS"><span>ZYGX Studios</span></div>
       <h2>Bem-vindo de volta 👋</h2>
       <p class="auth-sub">Entre para continuar criando</p>
       <div class="field"><label>E-mail</label><input type="email" id="loginEmail" placeholder="seu@email.com"></div>
@@ -69,7 +65,7 @@
       <p class="auth-switch">Não tem conta? <a onclick="showAuth('register')">Criar agora</a></p>
     </div>
     <div id="authRegister" class="auth-form">
-      <div class="auth-logo"><img src="logo.png" alt="SSS" class="logo-mark sm logo-img"><span>ZYGX Studios</span></div>
+      <div class="auth-logo"><img src="logo.png" class="logo-mark logo-img sm" alt="SSS"><span>ZYGX Studios</span></div>
       <h2>Criar conta ✨</h2>
       <p class="auth-sub">Junte-se a criadores que usam IA de verdade</p>
       <div class="field"><label>Nome</label><input type="text" id="regName" placeholder="Seu nome"></div>
@@ -84,29 +80,24 @@
 <!-- ═══════ APP ═══════ -->
 <div id="appPage" class="page">
   <div class="app-shell">
-
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sb-brand">
-        <img src="logo.png" alt="SSS" class="logo-mark logo-img">
+        <img src="logo.png" class="logo-mark logo-img" alt="SSS">
         <div class="sb-brand-text"><strong>SSS</strong><span>ZYGX Studios</span></div>
       </div>
-
       <button class="btn-new-chat" onclick="newChat()">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         Novo chat
       </button>
-
-      <!-- APK: botão corrigido com onclick -->
       <button class="btn-apk" onclick="downloadAPK()" title="Baixar app Android">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-7 4h14v2H5v-2z" fill="currentColor"/></svg>
         Baixar app (.apk)
       </button>
-
       <div class="sb-section-label">Recentes</div>
       <div class="recent-chats" id="recentChats"></div>
-
       <div class="sb-bottom">
+        <div id="tokenHUD" class="token-hud"></div>
         <div class="sb-colab">
           <div class="sb-colab-label">COLAB / NGROK</div>
           <div class="sb-colab-row">
@@ -124,7 +115,7 @@
             <div class="sb-user-info"><strong id="userName">Rafael</strong><span>Sair</span></div>
           </div>
           <button class="btn-settings" onclick="openSettings()" title="Configurações">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V19a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H4a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H10a1.65 1.65 0 001-1.51V4a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V10a1.65 1.65 0 001.51 1H20a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.4"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.8"/></svg>
           </button>
         </div>
       </div>
@@ -137,7 +128,6 @@
         <span id="statusbarText">pronto — conecte o Colab na barra lateral</span>
         <div class="model-preload-status" id="preloadStatus"></div>
       </div>
-
       <div class="chat-window" id="chatWindow">
         <div class="chat-welcome">
           <div class="welcome-logo">SSS</div>
@@ -145,10 +135,10 @@
           <p>Use o <strong>+</strong> para escolher o que criar, ou simplesmente escreva.</p>
           <div class="quick-actions">
             <button class="qa-btn" onclick="setAction('image')">🎨 Gerar imagem</button>
-            <button class="qa-btn" onclick="setAction('video')">🎬 Gerar vídeo</button>
-            <button class="qa-btn" onclick="setAction('audio')">🔊 Gerar áudio</button>
+            <button class="qa-btn" onclick="openVideoSubMenu()">🎬 Gerar vídeo</button>
+            <button class="qa-btn" onclick="openAudioModal()">🔊 Gerar áudio</button>
             <button class="qa-btn" onclick="setAction('code')">💻 Gerar código</button>
-            <button class="qa-btn" onclick="setAction('search')">🔍 Pesquisar Google</button>
+            <button class="qa-btn" onclick="setAction('search')">🔍 Pesquisar</button>
           </div>
         </div>
       </div>
@@ -156,7 +146,6 @@
       <!-- COMPOSER -->
       <div class="composer-wrap">
         <div class="composer" id="composer">
-
           <!-- + Action picker -->
           <div class="action-picker-wrap">
             <button class="btn-plus" id="btnPlus" onclick="toggleActionPicker()" title="Ações">
@@ -165,12 +154,12 @@
             <div class="action-picker hidden" id="actionPicker">
               <div class="ap-title">O que criar?</div>
               <button class="ap-item" onclick="setAction('chat')"><span class="ap-icon">◆</span><div><strong>Chat</strong><span>Resposta de texto</span></div></button>
-              <button class="ap-item" onclick="setAction('image')"><span class="ap-icon">🎨</span><div><strong>Imagem</strong><span>SDXL · 5 etapas</span></div></button>
-              <button class="ap-item" onclick="setAction('animation')"><span class="ap-icon">◐</span><div><strong>Animação</strong><span>AnimateDiff</span></div></button>
-              <button class="ap-item" onclick="setAction('video')"><span class="ap-icon">🎬</span><div><strong>Vídeo</strong><span>YouTube + CogVideoX</span></div></button>
-              <button class="ap-item" onclick="setAction('audio')"><span class="ap-icon">🔊</span><div><strong>Áudio</strong><span>TTS Neural</span></div></button>
-              <button class="ap-item" onclick="setAction('code')"><span class="ap-icon">💻</span><div><strong>Código</strong><span>3 revisões automáticas</span></div></button>
-              <button class="ap-item" onclick="setAction('search')"><span class="ap-icon">🔍</span><div><strong>Pesquisar Google</strong><span>Texto + Imagens</span></div></button>
+              <button class="ap-item" onclick="setAction('image')"><span class="ap-icon">🎨</span><div><strong>Imagem</strong><span>SDXL · qualidade variável</span></div></button>
+              <button class="ap-item" onclick="openAnimationInfo()"><span class="ap-icon">◐</span><div><strong>Animação Anime</strong><span>6 etapas · AnimateDiff</span></div></button>
+              <button class="ap-item" onclick="openVideoSubMenu()"><span class="ap-icon">🎬</span><div><strong>Vídeo</strong><span>Pronto ou criado do zero</span></div></button>
+              <button class="ap-item" onclick="openAudioModal()"><span class="ap-icon">🔊</span><div><strong>Áudio</strong><span>TTS Neural + clonagem</span></div></button>
+              <button class="ap-item" onclick="setAction('code')"><span class="ap-icon">💻</span><div><strong>Código</strong><span>Revisão automática</span></div></button>
+              <button class="ap-item" onclick="setAction('search')"><span class="ap-icon">🔍</span><div><strong>Pesquisar</strong><span>DuckDuckGo · Texto + Imagens</span></div></button>
               <div class="ap-divider"></div>
               <button class="ap-item" onclick="triggerFileUpload()"><span class="ap-icon">📎</span><div><strong>Enviar arquivo</strong><span>Foto, PDF, etc.</span></div></button>
             </div>
@@ -184,9 +173,19 @@
 
           <input type="file" id="fileInput" accept="image/*,.pdf,.txt,.py,.js" style="display:none" onchange="handleFileSelect(this)">
 
+          <!-- Long-text file chip (above textarea) -->
+          <div class="long-text-chip hidden" id="longTextChip">
+            <span class="ltc-icon">📄</span>
+            <span class="ltc-name" id="longTextChipName">texto_longo.txt</span>
+            <span class="ltc-size" id="longTextChipSize"></span>
+            <button class="ltc-expand" onclick="expandLongText()" title="Ver texto completo">↗ expandir</button>
+            <button class="ltc-remove" onclick="removeLongText()">✕</button>
+          </div>
+
           <div class="composer-input-wrap">
             <textarea id="chatInput" placeholder="Escreva sua mensagem..." rows="1"
-              oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+              oninput="autoResize(this);detectLongPaste(event)" onkeydown="handleKey(event)"
+              onpaste="handlePaste(event)"></textarea>
             <div class="file-preview" id="filePreview" style="display:none">
               <span id="filePreviewName"></span>
               <button onclick="clearFile()">✕</button>
@@ -200,10 +199,10 @@
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </button>
             <div class="model-picker hidden" id="modelPicker">
-              <div class="mp-title">Modelo</div>
-              <button class="mp-item active" data-model="padrao" onclick="selectModel('padrao','Padrão')"><div class="mp-dot green"></div><div><strong>Padrão</strong><span>Balanceado · 2048 tokens</span></div></button>
-              <button class="mp-item" data-model="flash" onclick="selectModel('flash','Flash ⚡')"><div class="mp-dot yellow"></div><div><strong>Flash ⚡</strong><span>Rápido · 512 tokens</span></div></button>
-              <button class="mp-item" data-model="super" onclick="selectModel('super','Super 🚀')"><div class="mp-dot cyan"></div><div><strong>Super 🚀</strong><span>Longo · 4096 tokens</span></div></button>
+              <div class="mp-title">Modelo — afeta tudo</div>
+              <button class="mp-item active" data-model="padrao" onclick="selectModel('padrao','Padrão')"><div class="mp-dot green"></div><div><strong>Padrão</strong><span>Equilibrado · qualidade normal</span></div></button>
+              <button class="mp-item" data-model="flash" onclick="selectModel('flash','Flash ⚡')"><div class="mp-dot yellow"></div><div><strong>Flash ⚡</strong><span>Rápido · menos etapas</span></div></button>
+              <button class="mp-item" data-model="super" onclick="selectModel('super','Super 🚀')"><div class="mp-dot cyan"></div><div><strong>Super 🚀</strong><span>Mais lento · máxima qualidade</span></div></button>
               <button class="mp-item" data-model="vision" onclick="selectModel('vision','Visão 👁️')"><div class="mp-dot purple"></div><div><strong>Visão 👁️</strong><span>Análise de imagens</span></div></button>
             </div>
           </div>
@@ -222,10 +221,7 @@
 <!-- ═══════ MODAL VÍDEO ═══════ -->
 <div id="videoModal" class="modal-overlay hidden">
   <div class="video-modal">
-    <div class="vm-header">
-      <strong>🎬 Vídeo gerado</strong>
-      <button onclick="closeVideoModal()">✕</button>
-    </div>
+    <div class="vm-header"><strong>🎬 Vídeo gerado</strong><button onclick="closeVideoModal()">✕</button></div>
     <video id="videoModalPlayer" controls loop></video>
     <div class="vm-actions">
       <a id="videoDownloadBtn" class="btn-download-video" download>
@@ -252,10 +248,110 @@
   </div>
 </div>
 
-<!-- ═══════ MODAL CONFIGURAÇÕES ═══════ -->
+<!-- ═══════ MODAL ÁUDIO ═══════ -->
+<div id="audioModal" class="modal-overlay hidden">
+  <div class="audio-config-modal">
+    <div class="acm-header">
+      <strong>🔊 Criar Áudio</strong>
+      <button onclick="closeAudioModal()">✕</button>
+    </div>
+    <div class="acm-body">
+      <div class="acm-field">
+        <label>Nome do áudio</label>
+        <input type="text" id="audioName" placeholder="Ex: narração_intro">
+      </div>
+      <div class="acm-field">
+        <label>Voz</label>
+        <div class="acm-voice-row">
+          <select id="audioVoiceSelect">
+            <option value="padrao">Voz padrão (português)</option>
+            <option value="masculina">Voz masculina</option>
+            <option value="feminina">Voz feminina</option>
+            <option value="upload">Upload de voz (clonar)</option>
+            <option value="personagem">Personagem / celebridade</option>
+          </select>
+        </div>
+        <div id="audioVoiceUploadWrap" class="hidden" style="margin-top:8px">
+          <input type="file" id="audioVoiceFile" accept=".wav,.mp3,.ogg">
+          <small style="color:#888">Envie um áudio WAV/MP3 para clonar a voz</small>
+        </div>
+        <div id="audioVoiceCharWrap" class="hidden" style="margin-top:8px">
+          <input type="text" id="audioVoiceChar" placeholder="Ex: Naruto, Goku, Morgan Freeman...">
+          <small style="color:#888">A IA pesquisará a voz deste personagem</small>
+        </div>
+      </div>
+      <div class="acm-field">
+        <label>Texto para falar</label>
+        <textarea id="audioText" placeholder="Digite o texto aqui... Erros de ortografia e pronúncia são corrigidos automaticamente. Ex: 'like' vira 'laike'." rows="5"></textarea>
+        <small class="acm-hint">Correção automática: like→laike, www→dábliu dábliu dábliu, etc.</small>
+      </div>
+    </div>
+    <div class="acm-footer">
+      <button class="btn-ghost-sm" onclick="closeAudioModal()">Cancelar</button>
+      <button class="btn-accent" onclick="submitAudioModal()">🔊 Gerar áudio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL VÍDEO — sub-menu ═══════ -->
+<div id="videoSubModal" class="modal-overlay hidden">
+  <div class="video-sub-modal">
+    <div class="vsm-header">
+      <strong>🎬 Criar Vídeo</strong>
+      <button onclick="closeVideoSubMenu()">✕</button>
+    </div>
+    <div class="vsm-options">
+      <button class="vsm-opt" onclick="selectVideoMode('pronto')">
+        <div class="vsm-opt-icon">🎞️</div>
+        <div class="vsm-opt-info">
+          <strong>Vídeo já pronto</strong>
+          <span>Utilizaremos vídeos já prontos do TikTok ou YouTube para um resultado imediato e real</span>
+        </div>
+        <div class="vsm-opt-arrow">→</div>
+      </button>
+      <button class="vsm-opt" onclick="selectVideoMode('criar')">
+        <div class="vsm-opt-icon">✨</div>
+        <div class="vsm-opt-info">
+          <strong>Criar do zero</strong>
+          <span>A SSS cria um vídeo original com IA em múltiplas etapas para o melhor resultado. Máx. 1 minuto.</span>
+        </div>
+        <div class="vsm-opt-arrow">→</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL ANIMAÇÃO — aviso ═══════ -->
+<div id="animationInfoModal" class="modal-overlay hidden">
+  <div class="animation-info-modal">
+    <div class="aim-header">
+      <strong>◐ Animação Anime</strong>
+      <button onclick="closeAnimationInfo()">✕</button>
+    </div>
+    <div class="aim-body">
+      <div class="aim-badge">⚠️ Focado em animes</div>
+      <p>Este modo foi criado <strong>especialmente para animações estilo anime</strong>. Para outros estilos de animação, use o modo <strong>Vídeo → Criar do zero</strong>.</p>
+      <div class="aim-steps">
+        <div class="aim-step"><span>1</span><div><strong>Esboço</strong><span>Estrutura e composição dos frames</span></div></div>
+        <div class="aim-step"><span>2</span><div><strong>Desenho e pintura</strong><span>Personagens com estilo anime</span></div></div>
+        <div class="aim-step"><span>3</span><div><strong>Consistência</strong><span>Corrige inconsistências entre frames</span></div></div>
+        <div class="aim-step"><span>4</span><div><strong>Revisão de prompt</strong><span>Verifica e corrige fidelidade ao pedido</span></div></div>
+        <div class="aim-step"><span>5</span><div><strong>Detalhes e luz</strong><span>Analisa cada frame, adiciona sombras e efeitos</span></div></div>
+        <div class="aim-step"><span>6</span><div><strong>Finalização</strong><span>Filtros, câmera, consistência final</span></div></div>
+      </div>
+      <small style="color:#888;display:block;margin-top:8px">Número de etapas pode variar de acordo com o modelo selecionado (Flash: 3 etapas, Padrão: 6, Super: 6+)</small>
+    </div>
+    <div class="aim-footer">
+      <button class="btn-ghost-sm" onclick="closeAnimationInfo()">Cancelar</button>
+      <button class="btn-accent" onclick="confirmAnimation()">Entendido — criar animação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SETTINGS MODAL ═══════ -->
 <div id="settingsModal" class="modal-overlay hidden">
   <div class="settings-modal">
-    <div class="vm-header">
+    <div class="sm-header">
       <strong>⚙️ Configurações</strong>
       <button onclick="closeSettings()">✕</button>
     </div>
@@ -263,45 +359,62 @@
       <button class="st-tab active" data-tab="perfil" onclick="switchSettingsTab('perfil')">👤 Perfil</button>
       <button class="st-tab" data-tab="ia" onclick="switchSettingsTab('ia')">🤖 IA</button>
       <button class="st-tab" data-tab="aparencia" onclick="switchSettingsTab('aparencia')">🎨 Aparência</button>
+      <button class="st-tab" data-tab="vip" onclick="switchSettingsTab('vip')">👑 VIP</button>
     </div>
-
     <div class="settings-body">
-      <div class="st-panel active" id="stPerfil">
-        <div class="field"><label>Nome de exibição</label><input type="text" id="setName" placeholder="Seu nome"></div>
-        <div class="field"><label>E-mail</label><input type="email" id="setEmail" disabled></div>
+      <div id="stPerfil" class="st-panel active">
+        <div class="st-field"><label>Nome</label><input type="text" id="setName" placeholder="Seu nome"></div>
+        <div class="st-field"><label>E-mail</label><input type="email" id="setEmail" placeholder="seu@email.com" disabled></div>
       </div>
-
-      <div class="st-panel" id="stIa">
-        <div class="field"><label>Nome da IA</label><input type="text" id="setAiName" placeholder="SSS"></div>
-        <div class="field"><label>Personalidade / instruções (system prompt)</label>
-          <textarea id="setAiPersona" rows="5" placeholder="Ex: seja animada, use emojis, fale como uma criadora..."></textarea>
-        </div>
-        <div class="field"><label>Modelo padrão</label>
+      <div id="stIa" class="st-panel">
+        <div class="st-field"><label>Nome da IA</label><input type="text" id="setAiName" placeholder="SSS"></div>
+        <div class="st-field"><label>Personalidade extra</label><textarea id="setAiPersona" rows="4" placeholder="Ex: Responda sempre em inglês. Seja mais formal. Foque em programação Python..."></textarea></div>
+        <div class="st-field"><label>Modelo padrão</label>
           <select id="setAiModeloPadrao">
-            <option value="padrao">Padrão</option>
-            <option value="flash">Flash ⚡</option>
-            <option value="super">Super 🚀</option>
+            <option value="padrao">Padrão (balanceado)</option>
+            <option value="flash">Flash ⚡ (rápido)</option>
+            <option value="super">Super 🚀 (máxima qualidade)</option>
           </select>
         </div>
       </div>
-
-      <div class="st-panel" id="stAparencia">
-        <div class="field"><label>Cor de destaque (accent)</label>
-          <input type="color" id="setAccentColor" value="#5EE6C4">
-        </div>
-        <div class="field"><label>Densidade da interface</label>
+      <div id="stAparencia" class="st-panel">
+        <div class="st-field"><label>Cor de destaque</label><input type="color" id="setAccentColor" value="#5EE6C4"></div>
+        <div class="st-field"><label>Densidade</label>
           <select id="setDensidade">
             <option value="normal">Normal</option>
             <option value="compacta">Compacta</option>
           </select>
         </div>
-        <button class="btn-ghost-sm" onclick="resetAppearance()">Restaurar padrão</button>
+        <button class="btn-ghost-sm" onclick="resetAppearance()" style="align-self:flex-start">Restaurar padrão</button>
+      </div>
+
+      <div id="stVip" class="st-panel">
+        <div id="vipStatus" class="vip-status-badge"></div>
+        <div class="vip-stats">
+          <div class="vip-stat-card"><span class="vsc-label">Tokens hoje</span><span class="vsc-val" id="vipTokenDay">—</span></div>
+          <div class="vip-stat-card"><span class="vsc-label">Tokens semana</span><span class="vsc-val" id="vipTokenWeek">—</span></div>
+          <div class="vip-stat-card"><span class="vsc-label">RAM semana</span><span class="vsc-val" id="vipRamUsed">—</span></div>
+        </div>
+        <div class="st-field" style="margin-top:16px">
+          <label>Código VIP (16 dígitos)</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="vipCodeInput" placeholder="0000000000000000" maxlength="16" style="flex:1;letter-spacing:3px;font-family:monospace">
+            <button class="btn-accent" onclick="activateVIP()" style="padding:0 16px;white-space:nowrap">Ativar</button>
+          </div>
+          <div id="vipMsg" class="vip-msg"></div>
+        </div>
+        <div class="vip-perks">
+          <div class="vip-perk">👑 Acesso ilimitado a todos os modelos</div>
+          <div class="vip-perk">🚀 Modo Super sem restrições de token</div>
+          <div class="vip-perk">⚡ Prioridade de processamento</div>
+          <div class="vip-perk">🎨 Modelos de imagem exclusivos</div>
+          <div class="vip-perk">📊 Estatísticas detalhadas de uso</div>
+        </div>
       </div>
     </div>
-
-    <div class="vm-actions">
-      <button class="btn-download-video" onclick="saveSettings()">💾 Salvar</button>
+    <div class="sm-footer">
       <button class="btn-ghost-sm" onclick="closeSettings()">Cancelar</button>
+      <button class="btn-accent" onclick="saveSettings()">Salvar</button>
     </div>
   </div>
 </div>
