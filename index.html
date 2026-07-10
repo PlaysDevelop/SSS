@@ -94,6 +94,9 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-7 4h14v2H5v-2z" fill="currentColor"/></svg>
         Baixar app (.apk)
       </button>
+      <button class="btn-apk" onclick="openPluginStore()" title="Loja de plugins da comunidade">
+        🧩 Plugins
+      </button>
       <div class="sb-section-label">Recentes</div>
       <div class="recent-chats" id="recentChats"></div>
       <div class="sb-bottom">
@@ -128,6 +131,45 @@
         <span id="statusbarText">pronto — conecte o Colab na barra lateral</span>
         <div class="model-preload-status" id="preloadStatus"></div>
       </div>
+
+      <!-- Botão flutuante de chamada de voz em tempo real com a IA -->
+      <button id="callFab" class="call-fab" onclick="openCallModal()" title="Ligar para a IA">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Avatar exibido durante o modo "ver tela" na chamada -->
+      <div id="screenAvatar" class="screen-avatar">
+        <div class="screen-avatar-body">
+          <div class="screen-avatar-eyes">
+            <span class="screen-avatar-eye" id="screenEye1"></span>
+            <span class="screen-avatar-eye" id="screenEye2"></span>
+          </div>
+          <div class="screen-avatar-mouth" id="screenMouth"></div>
+          <div class="screen-avatar-light"></div>
+        </div>
+      </div>
+
+      <!-- Modal de chamada em tempo real -->
+      <div id="callOverlay" class="call-overlay hidden">
+        <div class="call-modal">
+          <div class="call-avatar" id="callAvatar">SSS</div>
+          <h2 id="callAiName">SSS</h2>
+          <p class="call-status" id="callStatus">Conectando...</p>
+          <div class="call-wave" id="callWave">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="call-actions">
+            <button class="call-btn call-btn-camera" id="callCameraBtn" onclick="toggleVerTela()" title="Ver minha tela">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M23 7l-7 5 7 5V7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="5" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+            <button class="call-btn call-btn-mute" id="callMuteBtn" onclick="toggleCallMute()" title="Mudo">🎤</button>
+            <button class="call-btn call-btn-hangup" onclick="closeCallModal()" title="Encerrar chamada">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.8" transform="rotate(135 12 12)"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
       <div class="chat-window" id="chatWindow">
         <div class="chat-welcome">
           <div class="welcome-logo">SSS</div>
@@ -139,6 +181,7 @@
             <button class="qa-btn" onclick="openAudioModal()">🔊 Gerar áudio</button>
             <button class="qa-btn" onclick="setAction('code')">💻 Gerar código</button>
             <button class="qa-btn" onclick="setAction('search')">🔍 Pesquisar</button>
+            <button class="qa-btn" onclick="openPluginStore()">🧩 Plugins</button>
           </div>
         </div>
       </div>
@@ -159,7 +202,9 @@
               <button class="ap-item" onclick="openVideoSubMenu()"><span class="ap-icon">🎬</span><div><strong>Vídeo</strong><span>Pronto ou criado do zero</span></div></button>
               <button class="ap-item" onclick="openAudioModal()"><span class="ap-icon">🔊</span><div><strong>Áudio</strong><span>TTS Neural + clonagem</span></div></button>
               <button class="ap-item" onclick="setAction('code')"><span class="ap-icon">💻</span><div><strong>Código</strong><span>Revisão automática</span></div></button>
+              <button class="ap-item" onclick="toggleActionPicker();document.getElementById('audioInputFile').click();"><span class="ap-icon">🎙️</span><div><strong>Enviar áudio</strong><span>A IA transcreve e responde rápido</span></div></button>
               <button class="ap-item" onclick="setAction('search')"><span class="ap-icon">🔍</span><div><strong>Pesquisar</strong><span>DuckDuckGo · Texto + Imagens</span></div></button>
+              <button class="ap-item" onclick="toggleActionPicker();openPluginStore()"><span class="ap-icon">🧩</span><div><strong>Plugins</strong><span>Instale ou crie plugins da comunidade</span></div></button>
               <div class="ap-divider"></div>
               <button class="ap-item" onclick="triggerFileUpload()"><span class="ap-icon">📎</span><div><strong>Enviar arquivo</strong><span>Foto, PDF, etc.</span></div></button>
             </div>
@@ -172,6 +217,7 @@
           </div>
 
           <input type="file" id="fileInput" accept="image/*,.pdf,.txt,.py,.js" style="display:none" onchange="handleFileSelect(this)">
+          <input type="file" id="audioInputFile" accept="audio/*" style="display:none" onchange="handleAudioFileSelect(this)">
 
           <!-- Long-text file chip (above textarea) -->
           <div class="long-text-chip hidden" id="longTextChip">
@@ -207,10 +253,21 @@
             </div>
           </div>
 
+          <!-- Áudio: gravar ou anexar -->
+          <button class="btn-mic" id="btnMic" onclick="toggleMicRecording()" title="Gravar áudio para a IA analisar e responder rápido">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3z" stroke="currentColor" stroke-width="1.8"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+
           <!-- Send -->
           <button class="btn-send" id="btnSend" onclick="sendMessage()">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9l14-7-7 14V9H2z" fill="currentColor"/></svg>
           </button>
+        </div>
+        <div class="mic-recording-bar hidden" id="micRecordingBar">
+          <span class="mic-rec-dot"></span>
+          <span>Gravando... <span id="micRecordingTime">0:00</span></span>
+          <button class="mic-rec-stop" onclick="stopMicRecording()">⏹ Parar e enviar</button>
+          <button class="mic-rec-cancel" onclick="cancelMicRecording()">✕ Cancelar</button>
         </div>
         <div class="composer-hint"><kbd>Enter</kbd> enviar · <kbd>Shift+Enter</kbd> nova linha · <kbd>+</kbd> ações</div>
       </div>
@@ -317,6 +374,14 @@
         </div>
         <div class="vsm-opt-arrow">→</div>
       </button>
+      <button class="vsm-opt" onclick="closeVideoSubMenu();setAction('outro');document.getElementById('actionBadgeText').textContent='🖼️ Encerramento do canal';document.getElementById('chatInput').placeholder='Nome do canal (opcional) e detalhes do encerramento...';">
+        <div class="vsm-opt-icon">🖼️</div>
+        <div class="vsm-opt-info">
+          <strong>Encerramento (outro) do canal</strong>
+          <span>Template com borda brilhante, caixas de "próximo vídeo" e botão de inscrever-se — pra colar no final dos seus vídeos.</span>
+        </div>
+        <div class="vsm-opt-arrow">→</div>
+      </button>
     </div>
   </div>
 </div>
@@ -360,6 +425,7 @@
       <button class="st-tab" data-tab="ia" onclick="switchSettingsTab('ia')">🤖 IA</button>
       <button class="st-tab" data-tab="aparencia" onclick="switchSettingsTab('aparencia')">🎨 Aparência</button>
       <button class="st-tab" data-tab="vip" onclick="switchSettingsTab('vip')">👑 VIP</button>
+      <button class="st-tab" data-tab="api" onclick="switchSettingsTab('api')">🔑 API</button>
     </div>
     <div class="settings-body">
       <div id="stPerfil" class="st-panel active">
@@ -378,7 +444,36 @@
         </div>
       </div>
       <div id="stAparencia" class="st-panel">
+        <div class="st-field">
+          <label>Tema</label>
+          <div class="theme-toggle-wrap">
+            <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Alternar tema claro/escuro">
+              <span class="tt-track">
+                <span class="tt-cloud tt-cloud1"></span>
+                <span class="tt-cloud tt-cloud2"></span>
+                <span class="tt-star tt-star1"></span>
+                <span class="tt-star tt-star2"></span>
+                <span class="tt-star tt-star3"></span>
+                <span class="tt-star tt-star4"></span>
+                <span class="tt-handle"></span>
+              </span>
+            </button>
+            <span class="theme-toggle-label" id="themeToggleLabel">Escuro</span>
+          </div>
+        </div>
         <div class="st-field"><label>Cor de destaque</label><input type="color" id="setAccentColor" value="#5EE6C4"></div>
+        <div class="st-field">
+          <label>Velocidade da voz (chamada)</label>
+          <input type="range" id="setVozVelocidade" min="0.7" max="1.4" step="0.05" value="1.0"
+            oninput="document.getElementById('setVozVelocidadeVal').textContent=this.value+'x'">
+          <span id="setVozVelocidadeVal" style="font-size:12px;color:var(--text-dim)">1.0x</span>
+        </div>
+        <div class="st-field">
+          <label>Tom da voz (chamada)</label>
+          <input type="range" id="setVozTom" min="-6" max="6" step="1" value="0"
+            oninput="document.getElementById('setVozTomVal').textContent=this.value">
+          <span id="setVozTomVal" style="font-size:12px;color:var(--text-dim)">0</span>
+        </div>
         <div class="st-field"><label>Densidade</label>
           <select id="setDensidade">
             <option value="normal">Normal</option>
@@ -411,10 +506,99 @@
           <div class="vip-perk">📊 Estatísticas detalhadas de uso</div>
         </div>
       </div>
+
+      <div id="stApi" class="st-panel">
+        <p class="api-intro">Gere uma chave de API pessoal para usar o motor da sua IA (texto, imagem, vídeo, animação, áudio, código) <strong>em qualquer outro código seu</strong> — fora deste app. Custa <strong>500 tokens, uma única vez</strong>. A chave fica salva no seu Google Drive (sobrevive a reinícios do Colab).</p>
+
+        <div id="apiKeyEmpty" class="api-empty-state">
+          <button class="btn-accent" onclick="gerarApiKey()">🔑 Gerar API Key (500 tokens)</button>
+        </div>
+
+        <div id="apiKeyBox" class="api-key-box hidden">
+          <div class="st-field">
+            <label>Sua API Key</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="apiKeyValue" readonly style="flex:1;font-family:monospace;letter-spacing:0.5px">
+              <button class="btn-ghost-sm" onclick="toggleApiKeyVisibility()" id="apiKeyToggleBtn">👁 Mostrar</button>
+              <button class="btn-ghost-sm" onclick="copiarApiKey()">📋 Copiar</button>
+            </div>
+          </div>
+          <div class="api-key-stats">
+            <div class="aks-item"><span class="aks-label">Criada em</span><span class="aks-val" id="apiKeyCriada">—</span></div>
+            <div class="aks-item"><span class="aks-label">Chamadas feitas</span><span class="aks-val" id="apiKeyReqs">—</span></div>
+            <div class="aks-item"><span class="aks-label">Última chamada</span><span class="aks-val" id="apiKeyUltima">—</span></div>
+          </div>
+          <button class="btn-ghost-sm api-revoke-btn" onclick="revogarApiKey()">🗑 Revogar chave</button>
+        </div>
+        <div id="apiKeyMsg" class="vip-msg"></div>
+
+        <details class="api-howto">
+          <summary>📖 Como usar a API gerada</summary>
+          <p>Faça requisições HTTP para a URL do seu Colab (a mesma que você usa para conectar o app), nas rotas <code>/v1/...</code>, enviando sua chave no cabeçalho <code>Authorization</code>.</p>
+          <pre id="apiHowtoExample">Carregando exemplo...</pre>
+        </details>
+      </div>
     </div>
     <div class="sm-footer">
       <button class="btn-ghost-sm" onclick="closeSettings()">Cancelar</button>
       <button class="btn-accent" onclick="saveSettings()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL LOJA DE PLUGINS ═══════ -->
+<div id="pluginStoreModal" class="modal-overlay hidden">
+  <div class="plugin-store-modal">
+    <div class="psm-header">
+      <strong>🧩 Plugins da Comunidade</strong>
+      <div class="psm-header-actions">
+        <button class="btn-copy" onclick="openPluginCreate()">+ Criar plugin</button>
+        <button onclick="closePluginStore()">✕</button>
+      </div>
+    </div>
+    <p class="psm-sub">Instale plugins feitos pela comunidade ou crie o seu com IA. Plugins usam comandos de barra no chat, tipo <code>/clima São Paulo</code>.</p>
+    <div class="plugin-list" id="pluginList"></div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL CRIAR PLUGIN ═══════ -->
+<div id="pluginCreateModal" class="modal-overlay hidden">
+  <div class="plugin-create-modal">
+    <div class="psm-header">
+      <strong>🧩 Criar novo plugin</strong>
+      <button onclick="closePluginCreate()">✕</button>
+    </div>
+    <p class="psm-sub">Descreva o que o plugin deve fazer. A IA vai planejar o comando, criar a interface e, se precisar conectar em algo externo (API, webhook), já deixa pronto pra você colar sua chave.</p>
+    <textarea id="pluginCreateInput" class="plugin-create-textarea" rows="4" placeholder="Ex: um plugin que mostra a previsão do tempo de qualquer cidade, ou um que manda uma mensagem pro meu webhook do Discord quando eu peço..."></textarea>
+    <div class="plugin-create-footer">
+      <span id="pluginCreateCostLabel" class="plugin-cost-label">Custa 300 tokens</span>
+      <button class="btn-submit" onclick="doCreatePlugin()"><span class="btn-text">Criar plugin</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MODAL RODAR PLUGIN (UI sandboxed) ═══════ -->
+<div id="pluginRunModal" class="modal-overlay hidden">
+  <div class="plugin-run-modal">
+    <div class="psm-header">
+      <strong id="pluginRunTitle">🧩 Plugin</strong>
+      <button onclick="closePluginRun()">✕</button>
+    </div>
+    <iframe id="pluginRunFrame" class="plugin-run-frame" sandbox="allow-scripts" title="Plugin"></iframe>
+  </div>
+</div>
+
+<!-- ═══════ MODAL CONFIGURAR CONECTORES ═══════ -->
+<div id="pluginConfigModal" class="modal-overlay hidden">
+  <div class="plugin-config-modal">
+    <div class="psm-header">
+      <strong id="pluginConfigTitle">⚙️ Conectores</strong>
+      <button onclick="closePluginConfig()">✕</button>
+    </div>
+    <p class="psm-sub">Essas chaves ficam guardadas só neste navegador — nunca são enviadas para outros usuários nem publicadas.</p>
+    <div id="pluginConfigBody" class="plugin-config-body"></div>
+    <div class="plugin-create-footer">
+      <button class="btn-submit" onclick="savePluginConfig()"><span class="btn-text">Salvar</span></button>
     </div>
   </div>
 </div>
